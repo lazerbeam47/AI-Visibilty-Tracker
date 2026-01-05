@@ -169,7 +169,23 @@ The app will query the AI with 6 different types of prompts and show:
 ### Prompt Design
 - **Assumption**: Organic queries (without brand bias) provide more accurate visibility metrics
 - **Behavior**: Prompts never mention tracked brands directly
-- **Mode**: Currently only "organic" mode is supported
+- **Mode (Current)**: Only **organic** mode is implemented today
+
+### Future: Paid / Sponsored Mode (Planned)
+- **Goal**: Allow simulation of **paid / sponsored visibility**, where your brand is explicitly included in prompts to see \"best case\" AI visibility if you invest in demand gen, SEO, or sponsorships.
+- **Planned Behavior** (high level design, not implemented yet):
+  - New mode value: `\"paid\"` in the request body (`mode: \"paid\"`)
+  - Prompts will **explicitly mention the user's brand** alongside competitors
+  - The system will compare:
+    - Organic visibility (current unbiased prompts)
+    - Paid / boosted visibility (future experimental prompts)
+  - UI will show **side‑by‑side charts**: Organic vs Paid visibility and mention share
+- **Backend Design Idea**:
+  - Add a second prompt generator (e.g. `createPaidPrompts`) that:
+    - Injects the user's brand into the context or question
+    - Uses stricter guidelines to avoid over-claiming performance
+  - Reuse the same parsing + metrics logic, but tag results with `mode: \"paid\"`
+- **Timeline**: This is a **future enhancement** and not active in the current build. The README documents it so the roadmap is clear when others view the repo on GitHub.
 
 ## 📡 API Documentation
 
